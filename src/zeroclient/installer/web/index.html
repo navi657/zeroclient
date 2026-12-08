@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZeroClient — Установка</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+  <main class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="ZeroClient">
+        <span class="brand-mark">Z</span>
+        <span>ZEROCLIENT</span>
+      </a>
+      <nav class="nav" aria-label="Установка">
+        <div class="nav-item active" data-step-indicator="0"><span class="nav-number">1</span><span>Приветствие</span></div>
+        <div class="nav-item" data-step-indicator="1"><span class="nav-number">2</span><span>Папка</span></div>
+        <div class="nav-item" data-step-indicator="2"><span class="nav-number">3</span><span>Настройки</span></div>
+        <div class="nav-item" data-step-indicator="3"><span class="nav-number">4</span><span>Установка</span></div>
+        <div class="nav-item" data-step-indicator="4"><span class="nav-number">5</span><span>Готово</span></div>
+      </nav>
+      <div class="sidebar-foot">
+        <span class="status-dot"></span>
+        <span>Официальная сборка</span>
+      </div>
+    </aside>
+
+    <section class="workspace">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">ZEROCLIENT SETUP</p>
+          <h1 id="page-title">Установка лаунчера</h1>
+        </div>
+        <div class="profile-chip"><span>Z</span><strong>Версия 1.1.0</strong></div>
+      </header>
+
+      <div class="content">
+        <section class="hero-card">
+          <div class="hero-glow"></div>
+          <div class="hero-content">
+            <p class="eyebrow">MINECRAFT LAUNCHER</p>
+            <h2>Твоя игра.<br>Твои правила.</h2>
+            <p>Установи ZeroClient и подготовься к следующему приключению.</p>
+            <div class="hero-art" aria-hidden="true">
+              <div class="cube cube-a"></div>
+              <div class="cube cube-b"></div>
+              <div class="cube cube-c"></div>
+            </div>
+          </div>
+          <div class="hero-footer">
+            <span class="status-dot"></span>
+            <span>Лаунчер устанавливается локально</span>
+          </div>
+        </section>
+
+        <section class="install-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow" id="step-eyebrow">ШАГ 1 ИЗ 5</p>
+              <h3 id="panel-title">Добро пожаловать</h3>
+            </div>
+            <span class="ready-badge">ОФИЦИАЛЬНАЯ СБОРКА</span>
+          </div>
+
+          <div class="wizard-page active" data-page="0">
+            <div class="welcome-mark">Z</div>
+            <h2>Установка ZeroClient</h2>
+            <p>Мастер установит лаунчер Minecraft ZeroClient на ваш компьютер.</p>
+            <div class="info-list">
+              <span>Быстрая и простая установка</span>
+              <span>Ярлык в меню «Пуск»</span>
+              <span>Поддержка обновлений лаунчера</span>
+            </div>
+          </div>
+
+          <div class="wizard-page" data-page="1">
+            <label class="field" for="install-path">
+              <span>Папка установки</span>
+              <div class="path-row">
+                <input id="install-path" type="text" spellcheck="false">
+                <button id="browse-button" class="secondary-button" type="button">Обзор...</button>
+              </div>
+            </label>
+            <div class="space-card">
+              <span class="space-icon">Z</span>
+              <span><strong>Рекомендуемое расположение</strong><small>Папка для приложений внутри вашего профиля пользователя</small></span>
+            </div>
+            <p class="page-note">Изменять папку необязательно. Для обычной установки оставьте предложенный путь.</p>
+          </div>
+
+          <div class="wizard-page" data-page="2">
+            <h2>Дополнительные параметры</h2>
+            <div class="options-list">
+              <label class="toggle">
+                <input id="desktop-shortcut" type="checkbox" checked>
+                <span class="checkmark"></span>
+                <span><strong>Создать ярлык на рабочем столе</strong><small>Добавить значок ZeroClient на рабочий стол</small></span>
+              </label>
+              <label class="toggle">
+                <input id="start-menu-shortcut" type="checkbox" checked disabled>
+                <span class="checkmark"></span>
+                <span><strong>Создать ярлык в меню «Пуск»</strong><small>Всегда создаётся стандартным мастером установки</small></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="wizard-page" data-page="3">
+            <h2>Подготовка к установке</h2>
+            <div class="summary-card">
+              <span><small>Папка установки</small><strong id="summary-path">—</strong></span>
+              <span><small>Ярлык на рабочем столе</small><strong id="summary-desktop">Да</strong></span>
+              <span><small>Меню «Пуск»</small><strong>Да</strong></span>
+            </div>
+            <div class="progress-block" id="progress-block" hidden>
+              <div class="progress-label"><span id="install-status">Подготовка установки</span><strong id="progress-value">0%</strong></div>
+              <div class="progress-track"><span id="progress-bar"></span></div>
+            </div>
+          </div>
+
+          <div class="wizard-page" data-page="4">
+            <div class="complete-mark">✓</div>
+            <h2>Установка завершена</h2>
+            <p>ZeroClient успешно установлен на компьютер.</p>
+            <div class="summary-card">
+              <span><small>Расположение</small><strong id="complete-path">—</strong></span>
+            </div>
+          </div>
+
+          <p class="message" id="message" role="status" aria-live="polite"></p>
+          <div class="wizard-actions">
+            <button class="back-button" id="back-button" type="button" hidden>Назад</button>
+            <button class="cancel-button" id="cancel-button" type="button">Отмена</button>
+            <button class="primary-button" id="next-button" type="button"><strong>ДАЛЕЕ</strong></button>
+            <button class="primary-button" id="install-button" type="button" hidden><strong>УСТАНОВИТЬ</strong></button>
+            <button class="launch-button" id="launch-button" type="button" hidden><strong>ЗАПУСТИТЬ ZEROCLIENT</strong></button>
+          </div>
+        </section>
+      </div>
+      <footer class="footer">
+        <span>ZeroClient</span>
+        <span>Установка не затронет папку игры и настройки</span>
+      </footer>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

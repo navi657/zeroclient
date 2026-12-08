@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZeroClient — Minecraft Launcher</title>
+  <link rel="preconnect" href="https://launchercontent.mojang.com">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="startup-loading" class="startup-loading" role="status" aria-live="polite">
+    <div class="startup-card">
+      <span class="startup-mark" aria-hidden="true">Z</span>
+      <p class="startup-label">ZeroClient</p>
+      <div id="startup-progress" class="startup-progress" aria-hidden="true"><span></span></div>
+      <p id="startup-status" class="startup-status">Загружаем ZeroClient</p>
+      <button id="startup-retry" class="small-button startup-retry" type="button" hidden>Повторить</button>
+    </div>
+  </div>
+  <div id="activity-indicator" class="activity-indicator" role="status" aria-live="polite" hidden>
+    <span id="activity-message" class="activity-message">Подготовка</span>
+    <div class="activity-track" aria-hidden="true"><span></span></div>
+  </div>
+  <main class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="ZeroClient">
+        <span class="brand-mark">Z</span>
+        <span>ZEROCLIENT</span>
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        <button class="nav-item active" data-view="play" title="Играть">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg>
+          <span>Играть</span>
+        </button>
+        <button class="nav-item" data-view="mods" title="Контент">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9zm0 2.2L6.6 8.2 12 11l5.4-2.8zM6 10v5.2l5 2.8v-5zm7 8 5-2.8V10l-5 2.8z"/></svg>
+          <span>Контент</span>
+        </button>
+        <button class="nav-item" data-view="settings" title="Настройки">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 13a7.8 7.8 0 0 0 .1-1 7.8 7.8 0 0 0-.1-1l2-1.6-2-3.4-2.4 1a8 8 0 0 0-1.7-1L15 3h-4l-.4 3a8 8 0 0 0-1.7 1l-2.3-1-2 3.4 2 1.6a7.8 7.8 0 0 0-.1 1 7.8 7.8 0 0 0 .1 1l-2 1.6 2 3.4 2.3-1a8 8 0 0 0 1.7 1l.4 3h4l.4-3a8 8 0 0 0 1.7-1l2.4 1 2-3.4zM13 15.5A3.5 3.5 0 1 1 13 8a3.5 3.5 0 0 1 0 7.5z"/></svg>
+          <span>Настройки</span>
+        </button>
+        <button class="nav-item" data-view="p2p" title="Сеть (P2P)">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.4 10.8 15.6 7.2M8.4 13.2l7.2 3.6"/></svg>
+          <span>Сеть</span>
+        </button>
+      </nav>
+    </aside>
+
+    <section class="workspace">
+      <header class="topbar">
+        <div>
+          <h1 id="page-title">Главная</h1>
+        </div>
+        <div class="top-actions">
+          <div class="profile-chip"><span id="profile-avatar">P</span><strong id="profile-name">Player</strong></div>
+        </div>
+      </header>
+
+      <div class="view active" id="view-play">
+        <div class="play-layout">
+          <section class="hero-card">
+            <div class="hero-art" id="hero-art" aria-hidden="true">
+              <img src="https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/screenshots/CREATE_BuildAlmostAnything.png?v=1720766884655" alt="">
+            </div>
+            <div class="hero-content">
+              <p class="eyebrow">MINECRAFT</p>
+              <h2>Время играть</h2>
+              <p id="hero-meta">Выберите профиль и нажмите «Играть».</p>
+            </div>
+          </section>
+
+          <aside class="launch-panel">
+            <label class="field">
+              <span>Сборка</span>
+              <select id="instance-select"></select>
+            </label>
+            <details class="launch-options" open>
+              <summary>Параметры игры</summary>
+              <div class="launch-options-content">
+                <div class="instance-create">
+                  <input id="instance-name" maxlength="32" placeholder="Название сборки">
+                  <button id="create-instance" class="small-button" type="button">Создать</button>
+                </div>
+                <label class="field">
+                  <span>Имя игрока</span>
+                  <input id="username" maxlength="16" autocomplete="off" placeholder="Player">
+                </label>
+                <label class="field">
+                  <span>Профиль игрока</span>
+                  <select id="account-select"></select>
+                </label>
+                <label class="field">
+                  <span>Версия Minecraft</span>
+                  <select id="version-select"></select>
+                </label>
+                <label class="field">
+                  <span>Загрузчик</span>
+                  <div class="segmented" id="loader-options">
+                    <button class="selected" data-loader="Vanilla">Vanilla</button>
+                    <button data-loader="Fabric">Fabric</button>
+                    <button data-loader="Forge">Forge</button>
+                  </div>
+                </label>
+              </div>
+            </details>
+
+            <div class="launch-status">
+              <span class="status-dot"></span>
+              <span id="launch-status">Можно играть</span>
+            </div>
+            <button class="play-button" id="play-button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg>
+              <strong>ИГРАТЬ</strong>
+            </button>
+          </aside>
+        </div>
+      </div>
+
+      <div class="view" id="view-p2p">
+        <div class="p2p-layout">
+          <section class="p2p-card">
+            <header class="p2p-heading">
+              <div><p class="eyebrow">MQTT СИГНАЛИЗАЦИЯ · ПРЯМОЙ UDP</p><h3>Подключение</h3></div>
+              <div class="p2p-status"><span class="status-dot"></span><span id="p2p-status">Ожидание</span></div>
+            </header>
+
+            <div class="p2p-choice" id="p2p-choice">
+              <button class="p2p-choice-button" type="button" data-p2p-role="host">
+                <strong>Создать комнату</strong>
+                <span>Получить код для друга</span>
+              </button>
+              <button class="p2p-choice-button" type="button" data-p2p-role="client">
+                <strong>Подключиться</strong>
+                <span>Ввести код друга</span>
+              </button>
+            </div>
+
+            <div class="p2p-role" id="p2p-host">
+              <label class="field">
+                <span>Порт мира в Minecraft</span>
+                <input id="p2p-lan-port" type="number" min="1" max="65535" placeholder="Например: 25566">
+              </label>
+              <button class="small-button" id="p2p-create" type="button">Создать комнату</button>
+              <label class="field">
+                <span>Код комнаты</span>
+                <input id="p2p-invite" type="text" inputmode="numeric" readonly aria-label="Код комнаты">
+              </label>
+              <button class="small-button p2p-copy" type="button" data-copy-target="p2p-invite">Скопировать код</button>
+              <button class="p2p-back" type="button" data-p2p-back>Назад</button>
+            </div>
+
+            <div class="p2p-role" id="p2p-client">
+              <label class="field">
+                <span>Код комнаты</span>
+                <input id="p2p-host-code" type="text" inputmode="numeric" maxlength="7" pattern="[0-9 -]{6,7}" placeholder="Например: 123-456" autocomplete="off">
+              </label>
+              <button class="small-button" id="p2p-accept" type="button">Подключиться</button>
+              <div class="p2p-address">
+                <span>Адрес для входа в Minecraft</span>
+                <code id="p2p-local-address">Ожидает подключения</code>
+                <button class="small-button p2p-copy" type="button" data-copy-target="p2p-local-address">Скопировать</button>
+              </div>
+              <button class="p2p-back" type="button" data-p2p-back>Назад</button>
+            </div>
+          </section>
+          <aside class="p2p-card p2p-side">
+            <h3>Состояние сети</h3>
+            <div class="p2p-status-block" id="p2p-error">Ожидание подключения</div>
+            <button class="small-button p2p-disconnect" id="p2p-disconnect" type="button">Разорвать соединение</button>
+          </aside>
+        </div>
+      </div>
+
+      <div class="view" id="view-mods">
+        <div class="content-layout">
+          <aside class="installed-panel">
+            <div class="panel-heading">
+              <h3 id="installed-title">Установлено</h3>
+              <span class="count-badge" id="installed-count">0</span>
+            </div>
+            <div id="installed-list" class="installed-list"></div>
+          </aside>
+          <section class="browse-panel">
+            <div class="browse-toolbar">
+              <div class="search-box">
+                <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+                <input id="search-input" placeholder="Поиск на Modrinth">
+              </div>
+              <button id="search-button" class="small-button">
+                <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+                Искать
+              </button>
+            </div>
+            <div class="type-tabs" id="type-tabs">
+              <button class="selected" data-type="mod">Моды</button>
+              <button data-type="resourcepack">Ресурс-паки</button>
+              <button data-type="shader">Шейдеры</button>
+            </div>
+            <div class="search-status" id="search-status">Популярные проекты для выбранной версии появятся здесь</div>
+            <div id="search-results" class="results"></div>
+          </section>
+        </div>
+      </div>
+
+      <div class="view" id="view-settings">
+        <div class="settings-layout">
+          <nav class="settings-nav" aria-label="Категории настроек">
+            <p class="settings-nav-label">РАЗДЕЛЫ</p>
+            <button class="settings-nav-button active" type="button" aria-pressed="true"
+              data-settings-target="settings-game" data-settings-title="Игра и файлы"
+              data-settings-description="Папка игры, Java и параметры виртуальной машины.">
+              <span class="settings-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 9h16"/></svg></span>
+              <span><strong>Игра</strong><small>Папки и Java</small></span>
+            </button>
+            <button class="settings-nav-button" type="button" aria-pressed="false"
+              data-settings-target="settings-versions" data-settings-title="Версии Minecraft"
+              data-settings-description="Выберите, какие тестовые версии показывать в списке.">
+              <span class="settings-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4.5 7.5 7.5 4 7.5-4M12 12v9"/></svg></span>
+              <span><strong>Версии</strong><small>Снапшоты и тестовые</small></span>
+            </button>
+            <button class="settings-nav-button" type="button" aria-pressed="false"
+              data-settings-target="settings-appearance" data-settings-title="Внешний вид"
+              data-settings-description="Настройте акцентный цвет интерфейса.">
+              <span class="settings-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.4-3.4 1.6 1.6 0 0 1 1.1-2.7H18a3 3 0 0 0 3-3c0-5-4-8.9-9-8.9z"/><path d="M7.5 10h.01M10 7.5h.01M14 7.5h.01M16.5 10h.01"/></svg></span>
+              <span><strong>Внешний вид</strong><small>Цвет интерфейса</small></span>
+            </button>
+            <button class="settings-nav-button" type="button" aria-pressed="false"
+              data-settings-target="settings-behavior" data-settings-title="Поведение"
+              data-settings-description="Автоматизация и поведение лаунчера при запуске.">
+              <span class="settings-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h9m4 0h3M4 17h3m4 0h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></span>
+              <span><strong>Поведение</strong><small>Запуск и моды</small></span>
+            </button>
+          </nav>
+
+          <section class="settings-card">
+            <header class="settings-heading">
+              <div><p class="eyebrow">НАСТРОЙКИ</p><h3 id="settings-title">Игра и файлы</h3></div>
+              <p id="settings-description">Папка игры, Java и параметры виртуальной машины.</p>
+            </header>
+
+            <section class="settings-section" id="settings-game" aria-label="Игра и файлы">
+              <h4>Пути и параметры Java</h4>
+              <p class="settings-section-description">Укажите, где хранится Minecraft и какую Java использовать.</p>
+              <div class="settings-grid">
+                <label class="field"><span>Папка игры</span><input id="game-directory"></label>
+                <label class="field"><span>Исполняемый файл Java</span><input id="java-path"></label>
+                <label class="field wide"><span>Параметры JVM</span><textarea id="jvm-args" rows="4"></textarea></label>
+              </div>
+            </section>
+
+            <section class="settings-section" id="settings-versions" aria-label="Версии Minecraft" hidden>
+              <h4>Тестовые версии</h4>
+              <p class="settings-section-description">Включайте только те типы версий, которые хотите видеть в списке.</p>
+              <div class="toggles">
+                <label><input type="checkbox" id="show-snapshots"><span>Показывать снапшоты и предварительные версии</span></label>
+                <label><input type="checkbox" id="show-beta"><span>Показывать beta</span></label>
+                <label><input type="checkbox" id="show-alpha"><span>Показывать alpha</span></label>
+              </div>
+            </section>
+
+            <section class="settings-section" id="settings-appearance" aria-label="Внешний вид" hidden>
+              <h4>Цвет интерфейса</h4>
+              <p class="settings-section-description">Выберите акцентный цвет кнопок и выделенных элементов.</p>
+              <div class="field color-field">
+                <label for="secondary-color">Акцентный цвет</label>
+                <div class="color-control">
+                  <input id="secondary-color" type="color" value="#78b6ff">
+                  <button class="color-value" id="copy-color" type="button" title="Скопировать HEX-код" aria-label="Скопировать HEX-код цвета">
+                    <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"></path></svg>
+                    <code id="secondary-color-value">#78B6FF</code>
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <section class="settings-section" id="settings-behavior" aria-label="Поведение" hidden>
+              <h4>Поведение лаунчера</h4>
+              <p class="settings-section-description">Управляйте переносом локальных модов и состоянием окна игры.</p>
+              <div class="toggles">
+                <label><input type="checkbox" id="auto-copy"><span>Копировать локальные моды автоматически</span></label>
+                <label><input type="checkbox" id="keep-open"><span>Оставлять лаунчер открытым после запуска</span></label>
+                <label><input type="checkbox" id="fullscreen"><span>Полноэкранный режим</span></label>
+              </div>
+            </section>
+
+            <footer class="settings-footer">
+              <span>Изменения вступят в силу после сохранения.</span>
+              <button class="small-button save-button" id="save-settings">
+                <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h12l3 3v13H4V4z"></path><path d="M8 4v6h8V4M8 20v-6h8v6"></path></svg>
+                Сохранить настройки
+              </button>
+            </footer>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="toast" class="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "active_id": "default",
+  "instances": [
+    {
+      "id": "default",
+      "name": "Основной",
+      "game_directory": "C:\\Dev\\Python\\My_games\\src\\zeroclient\\game",
+      "version": "1.21.1",
+      "loader": "Vanilla"
+    }
+  ]
+}
