@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=65.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "p2p-nat-traversal"
+version = "0.1.0"
+description = "Clean Python library for P2P NAT traversal using STUN and UDP hole punching"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+    {name = "Author", email = "author@example.com"}
+]
+
+dependencies = [
+    "websockets>=11.0",
+    "pywebview>=5.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.20.0",
+    "black>=23.0",
+    "flake8>=5.0",
+    "mypy>=1.0",
+]
+
+[project.scripts]
+zeroclient = "zeroclient.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/example/p2p-nat-traversal"
+Documentation = "https://github.com/example/p2p-nat-traversal/blob/main/README.md"
+Repository = "https://github.com/example/p2p-nat-traversal.git"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.package-data]
+"zeroclient.web" = ["*.html", "*.js", "*.css"]
+"zeroclient.installer" = ["web/*.html", "web/*.js", "web/*.css"]
+
+[tool.setuptools.packages]
+find = {where = ["src"], include = ["zeroclient*"]}
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+testpaths = ["tests"]
+pythonpath = ["src"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.black]
+line-length = 100
+target-version = ['py311']
+include = '\.pyi?$'
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+
+[tool.isort]
+profile = "black"
+line_length = 100

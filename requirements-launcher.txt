@@ -1,0 +1,4 @@
+pywebview>=5.0
+pywebview[gtk]>=5.0; sys_platform == "linux"
+minecraft-launcher-lib>=7.0
+PyInstaller>=6.0
